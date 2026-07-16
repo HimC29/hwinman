@@ -35,6 +35,18 @@ make
 
 ---
 
+## Project Structure
+The compositor logic is split by responsibility:
+- `src/main.c` — entry point, CLI arg parsing, top-level server setup
+- `src/server.c` / `src/server.h` — shared server state and version info
+- `src/cursor.c` — pointer motion, click, move/resize interactions
+- `src/output.c` — monitor/display handling
+- `src/toplevel.c` — application window (xdg_toplevel) lifecycle
+- `src/popup.c` — xdg popup handling
+- `src/input.c` — keyboard input and seat capability handling
+
+---
+
 ## Running and Testing
 
 ### Running nested (Recommended for testing)
@@ -60,7 +72,7 @@ Use `./build/hwinman -h` or `--help` to see the options.
 
 ## Keybindings & Mouse Controls
 
-Since everything is hardcoded in `src/main.c`, here are the bindings baked right into the compositor:
+Since everything is hardcoded in `src/input.c`, here are the bindings baked right into the compositor:
 
 ### Keyboard
 * **`Super` (Press & Release)**: Spawns the `wofi --show drun` app launcher (if you have it installed).
@@ -78,7 +90,7 @@ Since everything is hardcoded in `src/main.c`, here are the bindings baked right
 
 ## Current limitations
 
-- **No Configuration File**: All keybindings, applications (e.g., `kitty`, `wofi`), and settings are hardcoded in `src/main.c`. Any customization requires modifying the C source code and recompiling.
+- **No Configuration File**: All keybindings, applications (e.g., `kitty`, `wofi`), and settings are hardcoded in `src/input.c`. Any customization requires modifying the C source code and recompiling.
 - **Fixed Keyboard Layout**: The keyboard layout is hardcoded to the default US layout, with no built-in way to change layouts, variants, or repeat rates via a configuration file.
 - **Floating-Only (No Tiling/Workspaces)**: Like TinyWL, it operates purely as a floating window manager. There is no support for window tiling, snapping, virtual desktops, or workspaces.
 - **No Maximization or Fullscreen**: Window maximization and fullscreen requests from clients are stubbed out—the compositor acknowledges the protocols but does not actually resize or overlay the windows.
@@ -95,6 +107,13 @@ Contributions are welcome! Since this is a small codebase, feel free to open a P
 ---
 
 ## Changelog
+
+### v0.1.1
+- Internal refactor: split the monolithic `src/main.c` into separate
+  files organized by subsystem — `cursor.c`, `output.c`, `toplevel.c`,
+  `popup.c`, and `input.c` — with `server.c`/`server.h` holding shared
+  state and version info.
+- No functional or behavioral changes for users.
 
 ### v0.1.0
 - The first pre-release version of hwinman.

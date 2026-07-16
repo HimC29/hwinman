@@ -48,7 +48,13 @@ xdg_shell_src = [
 ]
 
 sources = files(
-  'src/main.c'
+  'src/main.c',
+  'src/server.c',
+  'src/cursor.c',
+  'src/output.c',
+  'src/toplevel.c',
+  'src/popup.c',
+  'src/input.c'
 )
 
 executable('hwinman',
